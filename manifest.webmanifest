@@ -1,0 +1,19 @@
+{
+  "name": "Biblioteca · Nosso Pulso",
+  "short_name": "Nosso Pulso",
+  "description": "Sala de estudio de percusión de Bloco Nosso Pulso.",
+  "lang": "es",
+  "id": "/biblioteca.html",
+  "start_url": "/biblioteca.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1f1a",
+  "theme_color": "#0b1f1a",
+  "icons": [
+    { "src": "/assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/pwa/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/pwa/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

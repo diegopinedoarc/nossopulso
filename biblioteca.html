@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#06140f" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Nosso Pulso" />
+    <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png" />
+    <meta name="robots" content="noindex" />
+    <title>Biblioteca · Nosso Pulso</title>
+    <link rel="icon" href="./assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/nosso.css" />
+  </head>
+  <body>
+    <div id="loading-screen">
+      <img src="./assets/logo.png" alt="Nosso Pulso" />
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- MENÚ LATERAL (escritorio) -->
+    <aside class="sidebar">
+      <div class="brand"><img src="./assets/logo.png" alt="" /><b>Nosso Pulso</b></div>
+      <nav class="nav-list" aria-label="Secciones">
+        <button class="nav-link active" data-tipo="audio"><span class="ico" data-icon="note"></span>Audios</button>
+        <button class="nav-link" data-tipo="video"><span class="ico" data-icon="film"></span>Videos</button>
+        <button class="nav-link" data-tipo="fav"><span data-icon="star"></span>Favoritos</button>
+        <a class="nav-link admin-only" href="./admin.html" hidden><span class="ico" data-icon="shield"></span>Administrar</a>
+      </nav>
+      <div class="side-foot">
+        <div class="user-chip" id="user-chip"></div>
+        <button class="btn btn-ghost btn-sm" data-logout type="button">Salir</button>
+      </div>
+    </aside>
+
+    <!-- BARRA SUPERIOR (celular) -->
+    <header class="mobile-top">
+      <div class="brand"><img src="./assets/logo.png" alt="" /><b>Nosso Pulso</b></div>
+      <div class="acct">
+        <button class="avatar" id="acct-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acct-menu" aria-label="Cuenta"></button>
+        <div class="acct-menu" id="acct-menu" hidden>
+          <div class="acct-name" id="acct-name"></div>
+          <button class="acct-item" data-logout type="button">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+     <div id="list-view">
+      <section class="hero">
+        <h1 id="hero-title">Audios</h1>
+        <p id="hero-sub"></p>
+      </section>
+
+      <div class="seg" id="vista-seg" role="tablist" aria-label="Vista de videos" hidden>
+        <button class="seg-btn active" role="tab" data-vista="guion" type="button">Por guion</button>
+        <button class="seg-btn" role="tab" data-vista="todos" type="button">Todos los videos</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span data-icon="search"></span>
+          <input class="input" id="q" type="search" placeholder="Buscar por título, ritmo o instrumento" aria-label="Buscar por título, ritmo o instrumento" autocomplete="off" />
+        </div>
+
+        <button class="btn-filters" id="btn-filters" type="button" aria-expanded="false" aria-controls="filters">
+          <span data-icon="filter"></span>Filtros<span class="badge" id="filters-badge" hidden></span>
+        </button>
+
+        <!-- Escritorio: selects en la misma fila. Celular: panel que sube desde abajo. -->
+        <div class="filters" id="filters" role="group" aria-label="Filtros">
+          <div class="sheet-head">
+            <h2>Filtros</h2>
+            <button class="btn-icon" id="filters-close" type="button" aria-label="Cerrar filtros" data-icon="close"></button>
+          </div>
+          <div class="field">
+            <label class="label" for="guion-select">Ritmo</label>
+            <select class="select" id="guion-select"></select>
+          </div>
+          <div class="field">
+            <label class="label" for="inst-select">Instrumento</label>
+            <select class="select" id="inst-select"></select>
+          </div>
+          <div class="sheet-foot">
+            <button class="btn btn-ghost" id="filters-reset" type="button">Limpiar</button>
+            <button class="btn btn-primary" id="filters-apply" type="button">Ver resultados</button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-backdrop" id="filters-backdrop" hidden></div>
+
+      <div class="active-filters" id="active-filters" aria-live="polite"></div>
+
+      <!-- FAVORITOS: lo que marcó este miembro, videos y audios -->
+      <div id="fav-view">
+        <h2 class="fav-title" id="fav-v-title">Videos</h2>
+        <div class="grid is-video" id="grid-fv"></div>
+        <h2 class="fav-title" id="fav-a-title">Audios</h2>
+        <div class="grid is-audio" id="grid-fa"></div>
+      </div>
+
+      <div class="albums" id="albums" hidden></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden></div>
+     </div>
+
+      <!-- PÁGINA DE UN GUION: sus videos en orden de práctica -->
+      <section class="album-page" id="album-view" hidden>
+        <a class="back-link" id="album-back" href="#videos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Volver a Guiones
+        </a>
+        <div class="album-head">
+          <div class="album-cover" id="album-cover"></div>
+          <div class="album-info">
+            <h1 class="watch-title" id="album-title"></h1>
+            <p class="watch-sub" id="album-count"></p>
+            <button class="btn btn-line album-audio" id="album-audio" type="button" hidden><span class="ico"></span><span class="lbl">Escuchar audio del guion</span></button>
+          </div>
+        </div>
+        <div class="vlist" id="album-list"></div>
+      </section>
+
+      <!-- VISTA DE VIDEO: reproductor + práctica (audio del ritmo) + otros videos del ritmo -->
+      <section class="watch" id="watch" hidden>
+        <a class="back-link" id="watch-back" href="#videos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="watch-back-label">Volver a Videos</span>
+        </a>
+        <h1 class="watch-title" id="vm-title"></h1>
+        <p class="watch-sub" id="vm-sub"></p>
+
+        <div class="watch-grid" id="watch-grid">
+          <div class="watch-main">
+            <div class="modal-stage" id="vm-stage">
+              <div class="modal-frame">
+                <iframe id="vm-frame" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                <div id="vm-yt" hidden></div>
+                <button class="resume" id="vm-resume" type="button" hidden>Retomar video</button>
+              </div>
+              <div class="vbar" id="vm-bar" hidden>
+                <div class="vbar-seek">
+                  <span class="time" id="vb-cur">0:00</span>
+                  <input type="range" id="vb-seek" min="0" max="0" step="0.1" value="0" aria-label="Progreso" />
+                  <span class="time r" id="vb-dur">0:00</span>
+                </div>
+                <div class="vbar-btns">
+                  <button class="vbtn" id="vb-back" type="button" aria-label="Retroceder 10 segundos">−10 s</button>
+                  <button class="vbtn main" id="vb-play" type="button" aria-label="Reproducir"></button>
+                  <button class="vbtn" id="vb-fwd" type="button" aria-label="Adelantar 10 segundos">+10 s</button>
+                  <button class="vbtn" id="vb-speed" type="button" aria-label="Velocidad">1x</button>
+                  <button class="vbtn" id="vb-full" type="button" aria-label="Pantalla completa">⛶</button>
+                </div>
+              </div>
+            </div>
+            <div class="watch-actions">
+              <button class="btn btn-line btn-sm" id="vm-fav" type="button" data-fav="" aria-pressed="false"><span class="ico" data-icon="star"></span><span class="lbl">Guardar en favoritos</span></button>
+              <a class="btn btn-ghost btn-sm watch-open" id="vm-open" href="#" target="_blank" rel="noopener">Abrir en Drive ↗</a>
+            </div>
+
+            <a class="watch-next" id="watch-next" href="#" data-vid="" hidden>
+              <span class="watch-next-lbl">Siguiente en el guion</span><b id="watch-next-title"></b><span class="chev" aria-hidden="true">›</span>
+            </a>
+
+            <section class="watch-card" id="audio-card" hidden>
+              <h2 id="audio-title">Audio del ritmo</h2>
+              <div id="audio-list"></div>
+            </section>
+          </div>
+
+          <aside class="watch-side" id="related" hidden>
+            <h2 id="related-title">Otros videos de este ritmo</h2>
+            <div class="rel-list" id="related-list"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Panel del reproductor real (YouTube / Drive) -->
+    <div class="stage" id="stage">
+      <div class="stage-head">
+        <span id="stage-label">YouTube</span>
+        <button class="btn-icon" id="stage-close" type="button" aria-label="Cerrar reproductor" data-icon="close"></button>
+      </div>
+      <div class="stage-frame">
+        <div id="yt-host"></div>
+        <iframe id="drive-frame" hidden allow="autoplay" title="Reproductor de Google Drive"></iframe>
+      </div>
+    </div>
+
+    <!-- REPRODUCTOR FIJO -->
+    <div class="player" id="player" role="region" aria-label="Reproductor">
+      <div class="player-info">
+        <img class="player-cover" id="pl-cover" src="./assets/logo.png" alt="" />
+        <div class="player-text">
+          <div class="player-title" id="pl-title"></div>
+          <div class="player-sub" id="pl-sub"></div>
+        </div>
+      </div>
+      <div class="player-center">
+        <div class="player-controls">
+          <button class="pbtn" id="pl-prev" type="button" aria-label="Anterior"></button>
+          <button class="pbtn play" id="pl-play" type="button" aria-label="Reproducir"></button>
+          <button class="pbtn" id="pl-next" type="button" aria-label="Siguiente"></button>
+        </div>
+        <div class="progress-row">
+          <span class="time" id="pl-cur">0:00</span>
+          <input type="range" id="pl-seek" min="0" max="0" step="0.1" value="0" aria-label="Progreso" />
+          <span class="time r" id="pl-dur">0:00</span>
+        </div>
+      </div>
+      <div class="player-right">
+        <span class="time">Vol</span>
+        <input type="range" id="pl-vol" min="0" max="100" value="80" aria-label="Volumen" />
+      </div>
+    </div>
+
+    <!-- BARRA INFERIOR (celular) -->
+    <nav class="bottom-nav" aria-label="Secciones">
+      <button class="nav-link active" data-tipo="audio"><span class="ico" data-icon="note"></span>Audios</button>
+      <button class="nav-link" data-tipo="video"><span class="ico" data-icon="film"></span>Videos</button>
+        <button class="nav-link" data-tipo="fav"><span data-icon="star"></span>Favoritos</button>
+      <a class="nav-link admin-only" href="./admin.html" hidden><span class="ico" data-icon="shield"></span>Admin</a>
+    </nav>
+
+    <script type="module" src="./js/pwa.js"></script>
+    <script type="module" src="./js/biblioteca.js"></script>
+  </body>
+</html>
